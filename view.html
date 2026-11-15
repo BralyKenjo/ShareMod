@@ -239,7 +239,7 @@
   .link-btn.primary:hover::after { transform: translateX(4px); }
   .link-btn.primary:active { transform: translateY(0) scale(0.99); }
 
-  /* Nút 2: Bumx (Secondary) */
+  /* Secondary - màu xanh cyan (dùng cho LinkForEarn) */
   .link-btn.secondary {
     background: rgba(0, 212, 255, 0.06);
     border-color: rgba(0, 212, 255, 0.4);
@@ -258,7 +258,7 @@
   .link-btn.secondary:hover::after { transform: translateX(4px); }
   .link-btn.secondary:active { transform: translateY(0) scale(0.99); }
 
-  /* Nút phụ: BBMKTS & LinkForEarn - Xanh lá nhạt, dịu mắt */
+  /* Normal - màu xanh lá nhạt (dùng cho Bbmkts & Bumx) */
   .link-btn.normal {
     background: rgba(52, 211, 153, 0.05);
     border-color: rgba(110, 231, 183, 0.25);
@@ -753,18 +753,24 @@ async function main() {
 
 /* ============================================================
    RENDER MAIN CARD
-   - User nước ngoài: chỉ giữ link4m + bumx
+   - Thứ tự hiển thị: link4m → linkforearn → bbmkts → bumx
+   - Vai trò visual:
+     + link4m      : primary   (xanh gradient)
+     + linkforearn : secondary (xanh cyan)  <- đổi từ normal sang
+     + bbmkts      : normal    (xanh lá)
+     + bumx        : normal large (xanh lá + to hơn 10%)  <- đổi từ secondary sang
+   - User nước ngoài: hiển thị 3 nút (link4m, linkforearn, bumx)
    ============================================================ */
 function showMain(links) {
   const linkConfig = {
-    link4m:      { label: "Link4M",      subKey: 'link4mSub',      cls: "primary"         },
-    linkforearn: { label: "LinkForEarn", subKey: 'linkforearnSub', cls: "normal"          },
-    bbmkts:      { label: "Bbmkts",      subKey: 'bbmktsSub',      cls: "normal"          },
-    bumx:        { label: "Bumx",        subKey: 'bumxSub',        cls: "secondary large" }
+    link4m:      { label: "Link4M",      subKey: 'link4mSub',      cls: "primary"      },
+    linkforearn: { label: "LinkForEarn", subKey: 'linkforearnSub', cls: "secondary"    },
+    bbmkts:      { label: "Bbmkts",      subKey: 'bbmktsSub',      cls: "normal"       },
+    bumx:        { label: "Bumx",        subKey: 'bumxSub',        cls: "normal large" }
   };
 
   const allowedKeys = isForeign
-    ? ['link4m', 'bumx']
+    ? ['link4m', 'linkforearn', 'bumx']
     : Object.keys(linkConfig);
 
   const linkBtns = allowedKeys.map(k => {
