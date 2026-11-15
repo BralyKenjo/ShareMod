@@ -294,6 +294,20 @@
     transform: translateY(0) scale(0.99);
   }
 
+  /* Bumx - nút to hơn 10% so với các nút còn lại */
+  .link-btn.large {
+    padding: 13.2px 19.8px;
+  }
+  .link-btn.large .btn-label {
+    font-size: 0.99rem;
+  }
+  .link-btn.large .btn-sub {
+    font-size: 0.792rem;
+  }
+  .link-btn.large::after {
+    font-size: 1.1rem;
+  }
+
   .links-footnote {
     margin-top: 14px;
     padding-top: 14px;
@@ -622,9 +636,9 @@ const TEXTS = {
   wrongPassword:  { vi: 'Sai mật khẩu', en: 'Wrong password' },
   script:         { vi: 'Script', en: 'Script' },
   link4mSub:      { vi: 'Khuyên dùng · Nhanh & ổn định', en: 'Recommended · Fast & stable' },
-  bumxSub:        { vi: 'Nhanh nhất · Ít bước hơn', en: 'Fastest · Fewer steps' },
+  bumxSub:        { vi: 'Nhanh nhất', en: 'Fastest' },
   bbmktsSub:      { vi: 'Dự phòng khi link chính hết', en: 'Backup when main links run out' },
-  linkforearnSub: { vi: 'Dự phòng · Cuối cùng', en: 'Backup · Last resort' },
+  linkforearnSub: { vi: 'Phù hợp với mọi người dùng trên thế giới', en: 'Suitable for all users worldwide' },
 };
 
 function t(key) {
@@ -743,10 +757,10 @@ async function main() {
    ============================================================ */
 function showMain(links) {
   const linkConfig = {
-    link4m:      { label: "Link4M",      subKey: 'link4mSub',      cls: "primary"   },
-    bumx:        { label: "Bumx",        subKey: 'bumxSub',        cls: "secondary" },
-    bbmkts:      { label: "Bbmkts",      subKey: 'bbmktsSub',      cls: "normal"    },
-    linkforearn: { label: "LinkForEarn", subKey: 'linkforearnSub', cls: "normal"    }
+    link4m:      { label: "Link4M",      subKey: 'link4mSub',      cls: "primary"         },
+    linkforearn: { label: "LinkForEarn", subKey: 'linkforearnSub', cls: "normal"          },
+    bbmkts:      { label: "Bbmkts",      subKey: 'bbmktsSub',      cls: "normal"          },
+    bumx:        { label: "Bumx",        subKey: 'bumxSub',        cls: "secondary large" }
   };
 
   const allowedKeys = isForeign
