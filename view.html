@@ -22,7 +22,7 @@
     radial-gradient(ellipse 500px 350px at 80% 90%,rgba(0,212,255,.06),transparent);
     pointer-events:none; z-index:0; }
   .home-link {
-    position: fixed; top: 16px; right: 18px; z-index: 5; display: inline-flex;
+    position: fixed; top: 16px; left: 18px; z-index: 5; display: inline-flex;
     align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid rgba(0,212,255,.4);
     border-radius: 10px; color: var(--cyan); background: rgba(18,24,32,.92);
     text-decoration: none; font-size: .82rem; font-weight: 600; backdrop-filter: blur(8px);
@@ -87,11 +87,11 @@
   .spinner { width:36px; height:36px; border:3px solid var(--border); border-top-color:var(--cyan); border-radius:50%; margin:0 auto 16px; animation:spin .8s linear infinite; }
   @keyframes spin { to { transform:rotate(360deg); } }
   @keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
-  @media(max-width:480px) { body { padding:70px 12px 40px; } .home-link { top:12px; right:12px; } h1 { font-size:1.4rem; } .card { padding:20px 16px; } .logo-wrap img { width:76px; height:76px; } }
+  @media(max-width:480px) { body { padding:70px 12px 40px; } .home-link { top:12px; left:12px; } h1 { font-size:1.4rem; } .card { padding:20px 16px; } .logo-wrap img { width:76px; height:76px; } }
 </style>
 </head>
 <body>
-<a class="home-link" href="home.html" aria-label="Quay về trang chủ">⌂ <span>Trang chủ</span></a>
+<a class="home-link" href="home.html" aria-label="Quay về trang chủ">⌂ <span id="homeLinkText">Trang chủ</span></a>
 <div class="container" id="app">
   <div class="loading-state" id="loadingState"><div class="spinner"></div><span id="loadingText">Đang tải...</span></div>
   <div id="contentArea" style="display:none;">
@@ -112,7 +112,7 @@ const WORKER = "https://automatic.phucpro4211.workers.dev";
 const id = new URLSearchParams(location.search).get("id");
 let isForeign = false;
 const TEXTS = {
-  loading:{vi:'Đang tải...',en:'Loading...'}, subtitle:{vi:'Chọn link bên dưới hoặc dùng mật khẩu để lấy script',en:'Choose a link below or use a password to get the script'},
+  home:{vi:'Trang chủ',en:'Home'}, loading:{vi:'Đang tải...',en:'Loading...'}, subtitle:{vi:'Chọn link bên dưới hoặc dùng mật khẩu để lấy script',en:'Choose a link below or use a password to get the script'},
   idNotFound:{vi:'ID không tồn tại hoặc đã bị xoá.',en:'ID does not exist or has been deleted.'}, connError:{vi:'Lỗi kết nối. Vui lòng thử lại.',en:'Connection error. Please try again.'}, missingId:{vi:'Thiếu ID trên URL.',en:'Missing ID in URL.'},
   getFreeScript:{vi:'Lấy script miễn phí',en:'Get free script'}, chooseLink:{vi:'Chọn 1 trong các link dưới để lấy script:',en:'Choose one of the links below to get the script:'},
   footnote:{vi:'Sau khi vượt link, bạn sẽ được chuyển tới script.<br>Link <strong>Link4M</strong> được khuyên dùng — nếu link không hoạt động, thử <strong>Bumx</strong>.',en:'After bypassing the shortlink, you will be redirected to the script.<br><strong>Link4M</strong> is recommended — if it does not work, try <strong>Bumx</strong>.'},
@@ -142,6 +142,8 @@ async function main() {
   isForeign=await detectForeign();
   document.getElementById('loadingText').textContent=t('loading');
   document.getElementById('subtitleText').textContent=t('subtitle');
+  document.getElementById('homeLinkText').textContent=t('home');
+  document.querySelector('.home-link').setAttribute('aria-label',isForeign?'Go to home page':'Quay về trang chủ');
   if (isForeign) document.getElementById('premiumCard').style.display='none';
   if (!id) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('missingId')}</p>`; return; }
   try {
