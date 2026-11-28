@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e14">
+<title>Danh sách Script</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #121820;
+    --surface-hover: #1a2330;
+    --border: #1f2a3a;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --cyan: #00d4ff;
+    --blue: #0077ff;
+    --cyan-glow: rgba(0, 212, 255, 0.25);
+    --radius: 14px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 10%, rgba(0, 119, 255, 0.08), transparent),
+      radial-gradient(ellipse 500px 350px at 80% 90%, rgba(0, 212, 255, 0.06), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .logo-wrap img {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px rgba(0, 119, 255, 0.15);
+    animation: logoPulse 3s ease-in-out infinite;
+    background: var(--surface);
+  }
+
+  @keyframes logoPulse {
+    0%, 100% { box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px rgba(0, 119, 255, 0.15); }
+    50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 119, 255, 0.25); }
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 60%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.875rem;
+    margin-bottom: 26px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
+    opacity: 0.5;
+  }
+
+  .card h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card h2 .icon { color: var(--cyan); }
+  .card-desc { color: var(--text-dim); font-size: 0.8rem; margin-bottom: 16px; line-height: 1.5; }
+
+  .search-row { display: flex; gap: 10px; }
+
+  input {
+    min-width: 0;
+    flex: 1;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+
+  input::placeholder { color: #5a6577; }
+  input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12), 0 0 20px rgba(0, 212, 255, 0.08); }
+
+  button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+
+  button:hover { box-shadow: 0 4px 25px rgba(0, 212, 255, 0.3); transform: translateY(-1px); }
+  button:active { transform: translateY(0) scale(0.99); }
+
+  .list-card { padding-bottom: 12px; }
+  .list-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .list-heading h2 { margin: 0; }
+  .count { color: var(--text-dim); font-size: 0.76rem; white-space: nowrap; }
+
+  .script-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    background: rgba(10, 14, 20, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  }
+
+  .script-item:hover { border-color: rgba(0, 212, 255, 0.3); background: var(--surface-hover); transform: translateY(-1px); }
+  .script-info { min-width: 0; }
+  .script-title { color: #fff; font-size: 0.92rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .script-url { display: inline-block; margin-top: 5px; color: var(--text-dim); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; overflow-wrap: anywhere; }
+
+  .view-link {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    border-radius: 8px;
+    color: var(--cyan);
+    background: rgba(0, 212, 255, 0.06);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all var(--transition);
+  }
+
+  .view-link:hover { color: #fff; background: rgba(0, 212, 255, 0.14); border-color: var(--cyan); }
+  .view-link::after { content: '↗'; }
+
+  .state {
+    text-align: center;
+    padding: 34px 16px;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--border);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    margin: 0 auto 13px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .error { color: #fca5a5; }
+  .hidden { display: none !important; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 520px) {
+    body { padding: 24px 12px 40px; }
+    h1 { font-size: 1.45rem; }
+    .card { padding: 19px 15px; }
+    .search-row { flex-direction: column; }
+    .search-row button { width: 100%; }
+    .script-item { align-items: flex-start; }
+    .view-link { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<main class="container">
+  <div class="logo-wrap">
+    <img src="IMG_1851.jpeg" alt="Logo" onerror="this.style.display='none'">
+  </div>
+  <h1>Kho Script</h1>
+  <p class="subtitle">Tìm kiếm và truy cập nhanh các script đã được chia sẻ</p>
+
+  <section class="card" aria-labelledby="searchTitle">
+    <h2 id="searchTitle"><span class="icon">🔎</span> Tìm kiếm script</h2>
+    <p class="card-desc">Nhập tiêu đề hoặc ID để tìm script bạn cần.</p>
+    <form class="search-row" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Nhập tên script hoặc ID..." aria-label="Tìm theo tiêu đề hoặc ID">
+      <button type="submit">Tìm kiếm</button>
+    </form>
+  </section>
+
+  <section class="card list-card" aria-labelledby="listTitle">
+    <div class="list-heading">
+      <h2 id="listTitle"><span class="icon">📚</span> Danh sách script</h2>
+      <span class="count" id="resultCount" aria-live="polite"></span>
+    </div>
+    <div id="listBox" aria-live="polite">
+      <div class="state"><div class="spinner"></div>Đang tải danh sách...</div>
+    </div>
+  </section>
+</main>
+
+<script>
+const WORKER = "https://automatic.phucpro4211.workers.dev";
+const listBox = document.getElementById("listBox");
+const searchInput = document.getElementById("searchInput");
+const resultCount = document.getElementById("resultCount");
+let scripts = [];
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[char]));
+}
+
+function renderList(query = "") {
+  const normalizedQuery = query.trim().toLocaleLowerCase("vi");
+  const filtered = scripts.filter(script =>
+    String(script.title || "").toLocaleLowerCase("vi").includes(normalizedQuery) ||
+    String(script.id || "").toLocaleLowerCase("vi").includes(normalizedQuery)
+  );
+
+  resultCount.textContent = `${filtered.length} / ${scripts.length} script`;
+  if (!filtered.length) {
+    listBox.innerHTML = `<div class="state">${normalizedQuery ? "Không tìm thấy script phù hợp." : "Chưa có script nào được tạo."}</div>`;
+    return;
+  }
+
+  listBox.innerHTML = filtered.map(script => {
+    const id = String(script.id || "");
+    const title = String(script.title || id || "Script không có tiêu đề");
+    const url = `view.html?id=${encodeURIComponent(id)}`;
+    return `
+      <article class="script-item">
+        <div class="script-info">
+          <div class="script-title">${escapeHtml(title)}</div>
+          <span class="script-url">${escapeHtml(url)}</span>
+        </div>
+        <a class="view-link" href="${escapeHtml(url)}" aria-label="Mở ${escapeHtml(title)}">Xem</a>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadScripts() {
+  try {
+    const response = await fetch(`${WORKER}/api/list`);
+    if (!response.ok) throw new Error("Request failed");
+    const data = await response.json();
+    scripts = Array.isArray(data.items) ? data.items : [];
+    renderList(searchInput.value);
+  } catch (_) {
+    resultCount.textContent = "";
+    listBox.innerHTML = '<div class="state error">Không thể tải danh sách script. Vui lòng thử tải lại trang.</div>';
+  }
+}
+
+document.getElementById("searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  renderList(searchInput.value);
+});
+
+searchInput.addEventListener("input", () => renderList(searchInput.value));
+loadScripts();
+</script>
+</body>
+</html>
