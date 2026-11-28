@@ -6,932 +6,184 @@
 <title>Đang tải...</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   :root {
-    --bg: #0a0e14;
-    --surface: #121820;
-    --surface-hover: #1a2330;
-    --border: #1f2a3a;
-    --text: #e6edf3;
-    --text-dim: #8b949e;
-    --cyan: #00d4ff;
-    --blue: #0077ff;
-    --cyan-glow: rgba(0, 212, 255, 0.25);
-    --radius: 14px;
-    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --bg: #0a0e14; --surface: #121820; --surface-hover: #1a2330;
+    --border: #1f2a3a; --text: #e6edf3; --text-dim: #8b949e;
+    --cyan: #00d4ff; --blue: #0077ff; --cyan-glow: rgba(0,212,255,.25);
+    --radius: 14px; --transition: .3s cubic-bezier(.4,0,.2,1);
   }
-
   body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 32px 16px 60px;
-    overflow-x: hidden;
-    position: relative;
+    font-family: 'Segoe UI',system-ui,-apple-system,sans-serif; background: var(--bg);
+    color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; padding: 32px 16px 60px; overflow-x: hidden; position: relative;
   }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 600px 400px at 20% 10%, rgba(0, 119, 255, 0.08), transparent),
-      radial-gradient(ellipse 500px 350px at 80% 90%, rgba(0, 212, 255, 0.06), transparent);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .container {
-    width: 100%;
-    max-width: 680px;
-    position: relative;
-    z-index: 1;
-    animation: fadeInUp 0.6s ease-out;
-  }
-
-  .logo-wrap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 20px;
-    animation: fadeInUp 0.5s ease-out 0.1s both;
-  }
-
-  .logo-wrap img {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(0, 212, 255, 0.4);
-    box-shadow:
-      0 0 20px var(--cyan-glow),
-      0 0 60px rgba(0, 119, 255, 0.15);
-    animation: logoPulse 3s ease-in-out infinite;
-    background: var(--surface);
-  }
-
-  @keyframes logoPulse {
-    0%, 100% { box-shadow: 0 0 20px var(--cyan-glow), 0 0 60px rgba(0, 119, 255, 0.15); }
-    50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 119, 255, 0.25); }
-  }
-
-  h1 {
-    text-align: center;
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-    background: linear-gradient(135deg, #ffffff 0%, var(--cyan) 60%, var(--blue) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: fadeInUp 0.5s ease-out 0.15s both;
-  }
-
-  .subtitle {
-    text-align: center;
-    color: var(--text-dim);
-    font-size: 0.875rem;
-    margin-bottom: 28px;
-    animation: fadeInUp 0.5s ease-out 0.2s both;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 24px 20px;
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
-    animation: fadeInUp 0.5s ease-out 0.25s both;
-    transition: border-color var(--transition), box-shadow var(--transition);
-  }
-
-  .card:hover {
-    border-color: rgba(0, 212, 255, 0.25);
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.06);
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), transparent);
-    opacity: 0.5;
-  }
-
-  .card h2 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 4px;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card h2 .icon {
-    display: inline-flex;
-    width: 20px;
-    height: 20px;
-    align-items: center;
-    justify-content: center;
-    color: var(--cyan);
-  }
-
-  .card-desc {
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-
-  .why-list {
-    list-style: none;
-    display: grid;
-    gap: 10px;
-    margin-top: 6px;
-  }
-  .why-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: var(--text-dim);
-    line-height: 1.55;
-  }
-  .why-list li::before {
-    content: '✓';
-    color: var(--cyan);
-    font-weight: 700;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .link-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 12px 18px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    cursor: pointer;
+  body::before { content:''; position:fixed; inset:0; background:
+    radial-gradient(ellipse 600px 400px at 20% 10%,rgba(0,119,255,.08),transparent),
+    radial-gradient(ellipse 500px 350px at 80% 90%,rgba(0,212,255,.06),transparent);
+    pointer-events:none; z-index:0; }
+  .home-link {
+    position: fixed; top: 16px; right: 18px; z-index: 5; display: inline-flex;
+    align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid rgba(0,212,255,.4);
+    border-radius: 10px; color: var(--cyan); background: rgba(18,24,32,.92);
+    text-decoration: none; font-size: .82rem; font-weight: 600; backdrop-filter: blur(8px);
     transition: all var(--transition);
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid;
-    font-family: inherit;
-    color: var(--text);
-    background: transparent;
   }
-
-  .link-btn:last-child { margin-bottom: 0; }
-
-  .link-btn .btn-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1;
-  }
-
-  .link-btn .btn-label {
-    font-size: 0.9rem;
-    line-height: 1.2;
-  }
-
-  .link-btn .btn-sub {
-    font-size: 0.72rem;
-    line-height: 1.2;
-    opacity: 0.75;
-    font-weight: 400;
-  }
-
-  .link-btn::after {
-    content: '→';
-    font-size: 1rem;
-    transition: transform var(--transition);
-  }
-
-  /* Nút 1: Link4M (Primary) */
-  .link-btn.primary {
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    border-color: transparent;
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
-    box-shadow: 0 4px 20px rgba(0, 119, 255, 0.25);
-  }
-  .link-btn.primary .btn-label { font-weight: 700; font-size: 0.95rem; }
-  .link-btn.primary .btn-sub { opacity: 0.9; }
-  .link-btn.primary::after { color: #fff; }
-  .link-btn.primary:hover {
-    box-shadow: 0 6px 30px rgba(0, 212, 255, 0.45);
-    transform: translateY(-2px);
-  }
-  .link-btn.primary:hover::after { transform: translateX(4px); }
-  .link-btn.primary:active { transform: translateY(0) scale(0.99); }
-
-  /* Secondary - màu xanh cyan (dùng cho LinkForEarn) */
-  .link-btn.secondary {
-    background: rgba(0, 212, 255, 0.06);
-    border-color: rgba(0, 212, 255, 0.4);
-    color: var(--cyan);
-    font-weight: 600;
-    box-shadow: 0 2px 12px rgba(0, 212, 255, 0.08);
-  }
-  .link-btn.secondary .btn-label { font-weight: 600; }
-  .link-btn.secondary::after { color: var(--cyan); }
-  .link-btn.secondary:hover {
-    background: rgba(0, 212, 255, 0.12);
-    border-color: rgba(0, 212, 255, 0.6);
-    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.15);
-    transform: translateY(-1px);
-  }
-  .link-btn.secondary:hover::after { transform: translateX(4px); }
-  .link-btn.secondary:active { transform: translateY(0) scale(0.99); }
-
-  /* Normal - màu xanh lá nhạt (dùng cho Bbmkts & Bumx) */
-  .link-btn.normal {
-    background: rgba(52, 211, 153, 0.05);
-    border-color: rgba(110, 231, 183, 0.25);
-    color: #7dd3b0;
-    font-weight: 500;
-  }
-  .link-btn.normal .btn-label {
-    font-weight: 600;
-    color: #a7e8cd;
-  }
-  .link-btn.normal .btn-sub {
-    color: #7dd3b0;
-    opacity: 0.8;
-  }
-  .link-btn.normal::after {
-    color: #6ee7b7;
-  }
-  .link-btn.normal:hover {
-    background: rgba(52, 211, 153, 0.12);
-    border-color: rgba(110, 231, 183, 0.5);
-    box-shadow: 0 4px 18px rgba(52, 211, 153, 0.12);
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-  .link-btn.normal:hover .btn-label {
-    color: #ffffff;
-  }
-  .link-btn.normal:hover::after {
-    transform: translateX(4px);
-    color: #a7e8cd;
-  }
-  .link-btn.normal:active {
-    transform: translateY(0) scale(0.99);
-  }
-
-  /* Bumx - nút to hơn 10% so với các nút còn lại */
-  .link-btn.large {
-    padding: 13.2px 19.8px;
-  }
-  .link-btn.large .btn-label {
-    font-size: 0.99rem;
-  }
-  .link-btn.large .btn-sub {
-    font-size: 0.792rem;
-  }
-  .link-btn.large::after {
-    font-size: 1.1rem;
-  }
-
-  .links-footnote {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px dashed rgba(0, 212, 255, 0.15);
-    font-size: 0.76rem;
-    color: var(--text-dim);
-    text-align: center;
-    line-height: 1.6;
-  }
-
-  .links-footnote strong {
-    color: var(--cyan);
-    font-weight: 600;
-  }
-
-  .pw-input-wrap {
-    position: relative;
-    margin-bottom: 12px;
-  }
-
-  input[type="password"] {
-    width: 100%;
-    padding: 13px 16px;
-    padding-right: 44px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    color: var(--text);
-    font-size: 0.9rem;
-    font-family: inherit;
-    outline: none;
-    transition: border-color var(--transition), box-shadow var(--transition);
-  }
-
-  input[type="password"]::placeholder { color: #5a6577; }
-
-  input[type="password"]:focus {
-    border-color: var(--cyan);
-    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.12), 0 0 20px rgba(0, 212, 255, 0.08);
-  }
-
-  .pw-toggle {
-    position: absolute;
-    right: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: var(--text-dim);
-    cursor: pointer;
-    font-size: 1rem;
-    padding: 4px;
-    transition: color var(--transition);
-    width: auto;
-    margin: 0;
-  }
-  .pw-toggle:hover { color: var(--cyan); }
-
-  .btn-primary {
-    width: 100%;
-    padding: 13px 20px;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    border: none;
-    border-radius: 10px;
-    color: #fff;
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all var(--transition);
-    position: relative;
-    overflow: hidden;
-    letter-spacing: 0.02em;
-    margin-top: 14px;
-  }
-
-  .btn-primary:hover {
-    box-shadow: 0 4px 25px rgba(0, 212, 255, 0.3);
-    transform: translateY(-1px);
-  }
-  .btn-primary:active { transform: translateY(0) scale(0.99); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-
-  .btn-primary.loading { pointer-events: none; opacity: 0.8; }
-  .btn-primary.loading::after {
-    content: '';
-    position: absolute;
-    right: 18px;
-    top: 50%;
-    width: 16px;
-    height: 16px;
-    margin-top: -8px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-top-color: #fff;
-    border-radius: 50%;
-    animation: spin 0.6s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .contact-box {
-    text-align: center;
-    margin-top: 16px;
-    padding: 14px 16px;
-    background: rgba(0, 212, 255, 0.04);
-    border: 1px dashed rgba(0, 212, 255, 0.2);
-    border-radius: 10px;
-    font-size: 0.8rem;
-    color: var(--text-dim);
-    line-height: 1.7;
-  }
-
-  .contact-box a {
-    color: var(--cyan);
-    text-decoration: none;
-    font-weight: 600;
-    transition: color var(--transition);
-  }
-
-  .contact-box a:hover {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  #resultCard { display: none; }
-  #resultCard.active { display: block; animation: fadeInUp 0.5s ease-out; }
-
-  .script-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
-  .script-header h2 { margin: 0; }
-
-  .btn-copy {
-    width: auto;
-    padding: 8px 16px;
-    background: rgba(0, 212, 255, 0.1);
-    border: 1px solid rgba(0, 212, 255, 0.25);
-    border-radius: 8px;
-    color: var(--cyan);
-    font-size: 0.8rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all var(--transition);
-    white-space: nowrap;
-  }
-  .btn-copy:hover {
-    background: rgba(0, 212, 255, 0.2);
-    border-color: var(--cyan);
-  }
-  .btn-copy.copied {
-    background: rgba(0, 200, 100, 0.15);
-    border-color: #00c864;
-    color: #00c864;
-  }
-
-  pre {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px;
-    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-    font-size: 0.82rem;
-    line-height: 1.65;
-    white-space: pre-wrap;
-    word-break: break-all;
-    max-height: 60vh;
-    overflow-y: auto;
-    color: #c9d1d9;
-  }
-  pre::-webkit-scrollbar { width: 6px; }
-  pre::-webkit-scrollbar-track { background: transparent; }
-  pre::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-  pre::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
-
-  .open-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 24px;
-    background: linear-gradient(135deg, var(--blue), var(--cyan));
-    color: #fff;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all var(--transition);
-    margin-top: 8px;
-  }
-  .open-link:hover {
-    box-shadow: 0 4px 25px rgba(0, 212, 255, 0.3);
-    transform: translateY(-1px);
-  }
-  .open-link::after { content: '↗'; font-size: 1rem; }
-
-  .msg-err {
-    margin-top: 12px;
-    padding: 12px 16px;
-    background: rgba(220, 38, 38, 0.08);
-    border: 1px solid rgba(220, 38, 38, 0.3);
-    border-radius: 10px;
-    color: #fca5a5;
-    font-size: 0.82rem;
-    animation: shakeIn 0.4s ease-out;
-  }
-  .msg-err:empty { display: none; }
-
-  @keyframes shakeIn {
-    0% { transform: translateX(-8px); opacity: 0; }
-    25% { transform: translateX(8px); }
-    50% { transform: translateX(-4px); }
-    75% { transform: translateX(4px); }
-    100% { transform: translateX(0); opacity: 1; }
-  }
-
-  .loading-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-dim);
-    animation: fadeIn 0.3s ease;
-  }
-  .loading-state .spinner {
-    width: 36px;
-    height: 36px;
-    border: 3px solid var(--border);
-    border-top-color: var(--cyan);
-    border-radius: 50%;
-    margin: 0 auto 16px;
-    animation: spin 0.8s linear infinite;
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @media (max-width: 480px) {
-    body { padding: 24px 12px 40px; }
-    h1 { font-size: 1.4rem; }
-    .card { padding: 20px 16px; }
-    .logo-wrap img { width: 76px; height: 76px; }
-  }
+  .home-link:hover { color:#fff; border-color:var(--cyan); background:rgba(0,119,255,.25); box-shadow:0 4px 20px rgba(0,212,255,.18); transform:translateY(-1px); }
+  .container { width:100%; max-width:680px; position:relative; z-index:1; animation:fadeInUp .6s ease-out; }
+  .logo-wrap { display:flex; justify-content:center; margin-bottom:20px; animation:fadeInUp .5s ease-out .1s both; }
+  .logo-wrap img { width:96px; height:96px; border-radius:50%; object-fit:cover; border:2px solid rgba(0,212,255,.4); box-shadow:0 0 20px var(--cyan-glow),0 0 60px rgba(0,119,255,.15); animation:logoPulse 3s ease-in-out infinite; background:var(--surface); }
+  @keyframes logoPulse { 0%,100%{box-shadow:0 0 20px var(--cyan-glow),0 0 60px rgba(0,119,255,.15)} 50%{box-shadow:0 0 30px rgba(0,212,255,.4),0 0 80px rgba(0,119,255,.25)} }
+  h1 { text-align:center; font-size:1.75rem; font-weight:700; letter-spacing:-.02em; margin-bottom:8px; background:linear-gradient(135deg,#fff 0%,var(--cyan) 60%,var(--blue) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:fadeInUp .5s ease-out .15s both; }
+  .subtitle { text-align:center; color:var(--text-dim); font-size:.875rem; margin-bottom:28px; animation:fadeInUp .5s ease-out .2s both; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:24px 20px; margin-bottom:16px; position:relative; overflow:hidden; animation:fadeInUp .5s ease-out .25s both; transition:border-color var(--transition),box-shadow var(--transition); }
+  .card:hover { border-color:rgba(0,212,255,.25); box-shadow:0 0 30px rgba(0,212,255,.06); }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent); opacity:.5; }
+  .card h2 { font-size:1.05rem; font-weight:600; margin-bottom:4px; color:#fff; display:flex; align-items:center; gap:8px; }
+  .card h2 .icon { display:inline-flex; width:20px; height:20px; align-items:center; justify-content:center; color:var(--cyan); }
+  .card-desc { color:var(--text-dim); font-size:.8rem; margin-bottom:16px; line-height:1.5; }
+  .why-list { list-style:none; display:grid; gap:10px; margin-top:6px; }
+  .why-list li { display:flex; gap:10px; font-size:.85rem; color:var(--text-dim); line-height:1.55; }
+  .why-list li::before { content:'✓'; color:var(--cyan); font-weight:700; flex-shrink:0; }
+  .link-btn { display:flex; align-items:center; justify-content:space-between; width:100%; padding:12px 18px; margin-bottom:10px; border-radius:10px; cursor:pointer; transition:all var(--transition); text-align:left; border:1px solid; font-family:inherit; color:var(--text); background:transparent; }
+  .link-btn:last-child { margin-bottom:0; }
+  .btn-content { display:flex; flex-direction:column; gap:2px; flex:1; }
+  .btn-label { font-size:.9rem; line-height:1.2; }
+  .btn-sub { font-size:.72rem; line-height:1.2; opacity:.75; font-weight:400; }
+  .link-btn::after { content:'→'; font-size:1rem; transition:transform var(--transition); }
+  .link-btn.primary { background:linear-gradient(135deg,var(--blue),var(--cyan)); border-color:transparent; color:#fff; font-weight:700; box-shadow:0 4px 20px rgba(0,119,255,.25); }
+  .link-btn.primary .btn-label { font-weight:700; font-size:.95rem; }
+  .link-btn.primary:hover { box-shadow:0 6px 30px rgba(0,212,255,.45); transform:translateY(-2px); }
+  .link-btn.secondary { background:rgba(0,212,255,.06); border-color:rgba(0,212,255,.4); color:var(--cyan); font-weight:600; }
+  .link-btn.secondary:hover { background:rgba(0,212,255,.12); border-color:rgba(0,212,255,.6); transform:translateY(-1px); }
+  .link-btn.normal { background:rgba(52,211,153,.05); border-color:rgba(110,231,183,.25); color:#7dd3b0; font-weight:500; }
+  .link-btn.normal .btn-label { font-weight:600; color:#a7e8cd; }
+  .link-btn.normal:hover { background:rgba(52,211,153,.12); border-color:rgba(110,231,183,.5); transform:translateY(-1px); }
+  .link-btn.large { padding:13.2px 19.8px; }
+  .links-footnote { margin-top:14px; padding-top:14px; border-top:1px dashed rgba(0,212,255,.15); font-size:.76rem; color:var(--text-dim); text-align:center; line-height:1.6; }
+  .links-footnote strong { color:var(--cyan); font-weight:600; }
+  .pw-input-wrap { position:relative; margin-bottom:12px; }
+  input[type=password],input[type=text] { width:100%; padding:13px 16px; padding-right:44px; background:var(--bg); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:.9rem; font-family:inherit; outline:none; transition:border-color var(--transition),box-shadow var(--transition); }
+  input::placeholder { color:#5a6577; }
+  input:focus { border-color:var(--cyan); box-shadow:0 0 0 3px rgba(0,212,255,.12),0 0 20px rgba(0,212,255,.08); }
+  .pw-toggle { position:absolute; right:14px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:1rem; padding:4px; width:auto; margin:0; }
+  .pw-toggle:hover { color:var(--cyan); }
+  .btn-primary { width:100%; padding:13px 20px; background:linear-gradient(135deg,var(--blue),var(--cyan)); border:none; border-radius:10px; color:#fff; font-size:.9rem; font-weight:600; font-family:inherit; cursor:pointer; transition:all var(--transition); margin-top:14px; }
+  .btn-primary:hover { box-shadow:0 4px 25px rgba(0,212,255,.3); transform:translateY(-1px); }
+  .btn-primary:disabled { opacity:.5; cursor:not-allowed; }
+  .contact-box { text-align:center; margin-top:16px; padding:14px 16px; background:rgba(0,212,255,.04); border:1px dashed rgba(0,212,255,.2); border-radius:10px; font-size:.8rem; color:var(--text-dim); line-height:1.7; }
+  .contact-box a { color:var(--cyan); text-decoration:none; font-weight:600; }
+  .contact-box a:hover { color:#fff; text-decoration:underline; }
+  #resultCard { display:none; } #resultCard.active { display:block; animation:fadeInUp .5s ease-out; }
+  .script-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .script-header h2 { margin:0; }
+  .btn-copy { width:auto; padding:8px 16px; background:rgba(0,212,255,.1); border:1px solid rgba(0,212,255,.25); border-radius:8px; color:var(--cyan); font-size:.8rem; font-weight:600; font-family:inherit; cursor:pointer; }
+  .btn-copy.copied { background:rgba(0,200,100,.15); border-color:#00c864; color:#00c864; }
+  pre { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:18px; font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; font-size:.82rem; line-height:1.65; white-space:pre-wrap; word-break:break-all; max-height:60vh; overflow-y:auto; color:#c9d1d9; }
+  .open-link { display:inline-flex; align-items:center; gap:8px; padding:13px 24px; background:linear-gradient(135deg,var(--blue),var(--cyan)); color:#fff; text-decoration:none; border-radius:10px; font-size:.9rem; font-weight:600; margin-top:8px; }
+  .open-link::after { content:'↗'; }
+  .msg-err { margin-top:12px; padding:12px 16px; background:rgba(220,38,38,.08); border:1px solid rgba(220,38,38,.3); border-radius:10px; color:#fca5a5; font-size:.82rem; }
+  .msg-err:empty { display:none; }
+  .loading-state { text-align:center; padding:60px 20px; color:var(--text-dim); }
+  .spinner { width:36px; height:36px; border:3px solid var(--border); border-top-color:var(--cyan); border-radius:50%; margin:0 auto 16px; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @media(max-width:480px) { body { padding:70px 12px 40px; } .home-link { top:12px; right:12px; } h1 { font-size:1.4rem; } .card { padding:20px 16px; } .logo-wrap img { width:76px; height:76px; } }
 </style>
 </head>
 <body>
-
+<a class="home-link" href="home.html" aria-label="Quay về trang chủ">⌂ <span>Trang chủ</span></a>
 <div class="container" id="app">
-  <div class="loading-state" id="loadingState">
-    <div class="spinner"></div>
-    <span id="loadingText">Đang tải...</span>
-  </div>
-
+  <div class="loading-state" id="loadingState"><div class="spinner"></div><span id="loadingText">Đang tải...</span></div>
   <div id="contentArea" style="display:none;">
-    <div class="logo-wrap">
-      <img src="IMG_1851.jpeg" alt="Logo" onerror="this.style.display='none'">
-    </div>
+    <div class="logo-wrap"><img src="IMG_1851.jpeg" alt="Logo" onerror="this.style.display='none'"></div>
     <h1 id="title">Đang tải...</h1>
     <p class="subtitle" id="subtitleText">Chọn link bên dưới hoặc dùng mật khẩu để lấy script</p>
-
-    <div id="mainCard"></div>
-    <div id="resultCard"></div>
-
-    <!-- ===== PREMIUM CARD (sẽ bị ẩn với user nước ngoài) ===== -->
-    <div class="card" id="premiumCard" style="animation-delay: 0.3s;">
-      <h2>
-        <span class="icon">💎</span> Tại sao nên chọn Premium?
-      </h2>
+    <div id="mainCard"></div><div id="resultCard"></div>
+    <div class="card" id="premiumCard" style="animation-delay:.3s;">
+      <h2><span class="icon">💎</span> Tại sao nên chọn Premium?</h2>
       <p class="card-desc">Trải nghiệm lấy script nhanh chóng, tiện lợi và không giới hạn:</p>
-      <ul class="why-list">
-        <li>Lấy script trực tiếp bằng mật khẩu — không cần vượt link quảng cáo</li>
-        <li>Tiết kiệm thời gian, không bị gián đoạn bởi pop-up</li>
-        <li>Truy cập kho script chất lượng cao, được cập nhật liên tục</li>
-        <li>Hỗ trợ trực tiếp qua TikTok khi có vấn đề phát sinh</li>
-      </ul>
-      <div style="margin-top: 18px;">
-        <a href="banggiamatkhau.html" class="btn-primary" style="display: flex; justify-content: center; align-items: center; text-decoration: none;">
-          💳 Xem bảng giá Premium
-        </a>
-      </div>
+      <ul class="why-list"><li>Lấy script trực tiếp bằng mật khẩu — không cần vượt link quảng cáo</li><li>Tiết kiệm thời gian, không bị gián đoạn bởi pop-up</li><li>Truy cập kho script chất lượng cao, được cập nhật liên tục</li><li>Hỗ trợ trực tiếp qua TikTok khi có vấn đề phát sinh</li></ul>
+      <div style="margin-top:18px"><a href="banggiamatkhau.html" class="btn-primary" style="display:flex;justify-content:center;align-items:center;text-decoration:none">💳 Xem bảng giá Premium</a></div>
     </div>
-
   </div>
 </div>
-
 <script>
 const WORKER = "https://automatic.phucpro4211.workers.dev";
 const id = new URLSearchParams(location.search).get("id");
-
-/* ============================================================
-   STATE + i18n
-   ============================================================ */
 let isForeign = false;
-
 const TEXTS = {
-  loading:        { vi: 'Đang tải...', en: 'Loading...' },
-  subtitle:       { vi: 'Chọn link bên dưới hoặc dùng mật khẩu để lấy script', en: 'Choose a link below or use a password to get the script' },
-  yourScript:     { vi: 'Script của bạn', en: 'Your script' },
-  idNotFound:     { vi: 'ID không tồn tại hoặc đã bị xoá.', en: 'ID does not exist or has been deleted.' },
-  connError:      { vi: 'Lỗi kết nối. Vui lòng thử lại.', en: 'Connection error. Please try again.' },
-  missingId:      { vi: 'Thiếu ID trên URL.', en: 'Missing ID in URL.' },
-  getFreeScript:  { vi: 'Lấy script miễn phí', en: 'Get free script' },
-  chooseLink:     { vi: 'Chọn 1 trong các link dưới để lấy script:', en: 'Choose one of the links below to get the script:' },
-  footnote:       {
-    vi: 'Sau khi vượt link, bạn sẽ được chuyển tới script.<br>Link <strong>Link4M</strong> được khuyên dùng — nếu link không hoạt động, thử <strong>Bumx</strong>.',
-    en: 'After bypassing the shortlink, you will be redirected to the script.<br><strong>Link4M</strong> is recommended — if it does not work, try <strong>Bumx</strong>.'
-  },
-  enterPassword:  { vi: 'Nhập mật khẩu', en: 'Enter password' },
-  pwDesc:         { vi: 'Nhập mật khẩu để lấy script, không cần vượt link', en: 'Enter password to get the script — no shortlink bypass needed' },
-  pwPlaceholder:  { vi: 'Nhập mật khẩu để lấy ngay', en: 'Enter password to get it now' },
-  verify:         { vi: 'Xác minh', en: 'Verify' },
-  contactPrefix:  { vi: 'Nếu chưa có mật khẩu hãy liên hệ', en: 'If you do not have a password, contact' },
-  or:             { vi: 'hoặc', en: 'or' },
-  toBuy:          { vi: 'để mua', en: 'to buy' },
-  copy:           { vi: 'Sao chép', en: 'Copy' },
-  copied:         { vi: 'Đã sao chép ✓', en: 'Copied ✓' },
-  originalLink:   { vi: 'Link gốc', en: 'Original link' },
-  clickToOpen:    { vi: 'Bấm vào nút để mở tab:', en: 'Click the button to open in a new tab:' },
-  openOriginal:   { vi: 'Mở link gốc', en: 'Open original link' },
-  wrongPassword:  { vi: 'Sai mật khẩu', en: 'Wrong password' },
-  script:         { vi: 'Script', en: 'Script' },
-  link4mSub:      { vi: 'Khuyên dùng · Nhanh & ổn định', en: 'Recommended · Fast & stable' },
-  bumxSub:        { vi: 'Nhanh nhất', en: 'Fastest' },
-  bbmktsSub:      { vi: 'Dự phòng khi link chính hết', en: 'Backup when main links run out' },
-  linkforearnSub: { vi: 'Phù hợp với mọi người dùng trên thế giới', en: 'Suitable for all users worldwide' },
+  loading:{vi:'Đang tải...',en:'Loading...'}, subtitle:{vi:'Chọn link bên dưới hoặc dùng mật khẩu để lấy script',en:'Choose a link below or use a password to get the script'},
+  idNotFound:{vi:'ID không tồn tại hoặc đã bị xoá.',en:'ID does not exist or has been deleted.'}, connError:{vi:'Lỗi kết nối. Vui lòng thử lại.',en:'Connection error. Please try again.'}, missingId:{vi:'Thiếu ID trên URL.',en:'Missing ID in URL.'},
+  getFreeScript:{vi:'Lấy script miễn phí',en:'Get free script'}, chooseLink:{vi:'Chọn 1 trong các link dưới để lấy script:',en:'Choose one of the links below to get the script:'},
+  footnote:{vi:'Sau khi vượt link, bạn sẽ được chuyển tới script.<br>Link <strong>Link4M</strong> được khuyên dùng — nếu link không hoạt động, thử <strong>Bumx</strong>.',en:'After bypassing the shortlink, you will be redirected to the script.<br><strong>Link4M</strong> is recommended — if it does not work, try <strong>Bumx</strong>.'},
+  enterPassword:{vi:'Nhập mật khẩu',en:'Enter password'}, pwDesc:{vi:'Nhập mật khẩu để lấy script, không cần vượt link',en:'Enter a password to get the script — no shortlink bypass needed'}, pwPlaceholder:{vi:'Nhập mật khẩu để lấy ngay',en:'Enter password to get it now'}, verify:{vi:'Xác minh',en:'Verify'}, contactPrefix:{vi:'Nếu chưa có mật khẩu hãy liên hệ',en:'If you do not have a password, contact'}, or:{vi:'hoặc',en:'or'}, toBuy:{vi:'để mua',en:'to buy'},
+  copy:{vi:'Sao chép',en:'Copy'}, copied:{vi:'Đã sao chép ✓',en:'Copied ✓'}, originalLink:{vi:'Link gốc',en:'Original link'}, clickToOpen:{vi:'Bấm vào nút để mở tab:',en:'Click the button to open in a new tab:'}, openOriginal:{vi:'Mở link gốc',en:'Open original link'}, wrongPassword:{vi:'Sai mật khẩu',en:'Wrong password'}, script:{vi:'Script',en:'Script'},
+  link4mSub:{vi:'Khuyên dùng · Nhanh & ổn định',en:'Recommended · Fast & stable'}, bumxSub:{vi:'Nhanh nhất',en:'Fastest'}, bbmktsSub:{vi:'Dự phòng khi link chính hết',en:'Backup when main links run out'}, linkforearnSub:{vi:'Phù hợp với mọi người dùng trên thế giới',en:'Suitable for all users worldwide'}
 };
-
-function t(key) {
-  const entry = TEXTS[key];
-  if (!entry) return key;
-  return entry[isForeign ? 'en' : 'vi'];
-}
-
-/* ============================================================
-   PHÁT HIỆN NGƯỜI NƯỚC NGOÀI — LOGIC OR
-   ============================================================ */
+function t(key) { const entry=TEXTS[key]; return entry ? entry[isForeign?'en':'vi'] : key; }
 async function detectForeign() {
-  let tz = '';
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
-  const isVNTimezone = /ho_chi_minh|saigon/i.test(tz);
-
-  const langs = [navigator.language, ...(navigator.languages || [])]
-    .filter(Boolean).map(l => l.toLowerCase());
-  const isVNLanguage = langs.some(l => l.startsWith('vi'));
-
+  let tz=''; try { tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''; } catch (_) {}
+  const isVNTimezone=/ho_chi_minh|saigon/i.test(tz);
+  const langs=[navigator.language,...(navigator.languages||[])].filter(Boolean).map(l=>l.toLowerCase());
+  const isVNLanguage=langs.some(l=>l.startsWith('vi'));
   if (!isVNTimezone || !isVNLanguage) return true;
-
-  try {
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 3000);
-    const res = await fetch('https://ipapi.co/json/', { cache: 'no-store', signal: ctrl.signal });
-    clearTimeout(to);
-    if (res.ok) {
-      const d = await res.json();
-      if (d && d.country_code) return d.country_code !== 'VN';
-    }
-  } catch (_) {}
-
-  try {
-    const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 3000);
-    const res = await fetch('https://ipwho.is/', { cache: 'no-store', signal: ctrl.signal });
-    clearTimeout(to);
-    if (res.ok) {
-      const d = await res.json();
-      if (d && d.country_code) return d.country_code !== 'VN';
-    }
-  } catch (_) {}
-
+  for (const endpoint of ['https://ipapi.co/json/','https://ipwho.is/']) {
+    try {
+      const ctrl=new AbortController(); const timeout=setTimeout(()=>ctrl.abort(),3000);
+      const res=await fetch(endpoint,{cache:'no-store',signal:ctrl.signal}); clearTimeout(timeout);
+      if (res.ok) { const data=await res.json(); if (data&&data.country_code) return data.country_code!=='VN'; }
+    } catch (_) {}
+  }
   return false;
 }
-
-/* ============================================================
-   DỊCH CÁC PHẦN HTML TĨNH
-   ============================================================ */
-function applyStaticTranslations() {
-  if (!isForeign) return;
-
-  const lt = document.getElementById('loadingText');
-  if (lt) lt.textContent = t('loading');
-
-  const sub = document.getElementById('subtitleText');
-  if (sub) sub.textContent = t('subtitle');
-
-  const premium = document.getElementById('premiumCard');
-  if (premium) premium.style.display = 'none';
-
-  if (document.title === 'Đang tải...' || !document.title) {
-    document.title = t('loading');
-  }
-}
-
-/* ============================================================
-   HELPERS
-   ============================================================ */
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-}
-
-function hideLoading() {
-  document.getElementById("loadingState").style.display = "none";
-  document.getElementById("contentArea").style.display = "block";
-}
-
-/* ============================================================
-   MAIN
-   ============================================================ */
+function escapeHtml(value) { return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function hideLoading() { document.getElementById('loadingState').style.display='none'; document.getElementById('contentArea').style.display='block'; }
 async function main() {
-  isForeign = await detectForeign();
-  applyStaticTranslations();
-
-  if (!id) {
-    document.getElementById("loadingState").innerHTML =
-      `<p style="color:#fca5a5;">${t('missingId')}</p>`;
-    return;
-  }
-
+  isForeign=await detectForeign();
+  document.getElementById('loadingText').textContent=t('loading');
+  document.getElementById('subtitleText').textContent=t('subtitle');
+  if (isForeign) document.getElementById('premiumCard').style.display='none';
+  if (!id) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('missingId')}</p>`; return; }
   try {
-    const r = await fetch(WORKER + "/api/info/" + id);
-    if (!r.ok) {
-      document.getElementById("loadingState").innerHTML =
-        `<p style="color:#fca5a5;">${t('idNotFound')}</p>`;
-      return;
-    }
-    const info = await r.json();
-    document.title = info.title;
-    document.getElementById("title").textContent = info.title;
-    hideLoading();
-    showMain(info.links || {});
-  } catch (_) {
-    document.getElementById("loadingState").innerHTML =
-      `<p style="color:#fca5a5;">${t('connError')}</p>`;
-  }
+    const response=await fetch(WORKER+'/api/info/'+encodeURIComponent(id));
+    if (!response.ok) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('idNotFound')}</p>`; return; }
+    const info=await response.json(); document.title=info.title; document.getElementById('title').textContent=info.title;
+    hideLoading(); showMain(info.links||{});
+  } catch (_) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('connError')}</p>`; }
 }
-
-/* ============================================================
-   RENDER MAIN CARD
-   - Thứ tự hiển thị: link4m → linkforearn → bbmkts → bumx
-   - Vai trò visual:
-     + link4m      : primary   (xanh gradient)
-     + linkforearn : secondary (xanh cyan)  <- đổi từ normal sang
-     + bbmkts      : normal    (xanh lá)
-     + bumx        : normal large (xanh lá + to hơn 10%)  <- đổi từ secondary sang
-   - User nước ngoài: hiển thị 3 nút (link4m, linkforearn, bumx)
-   ============================================================ */
 function showMain(links) {
-  const linkConfig = {
-    link4m:      { label: "Link4M",      subKey: 'link4mSub',      cls: "primary"      },
-    linkforearn: { label: "LinkForEarn", subKey: 'linkforearnSub', cls: "secondary"    },
-    bbmkts:      { label: "Bbmkts",      subKey: 'bbmktsSub',      cls: "normal"       },
-    bumx:        { label: "Bumx",        subKey: 'bumxSub',        cls: "normal large" }
-  };
-
-  const allowedKeys = isForeign
-    ? ['link4m', 'linkforearn', 'bumx']
-    : Object.keys(linkConfig);
-
-  const linkBtns = allowedKeys.map(k => {
-    const cfg = linkConfig[k];
-    const u = links[k];
-    if (!u) return "";
-    return `
-      <button class="link-btn ${cfg.cls}" onclick="window.open('${escapeHtml(u)}','_blank')">
-        <span class="btn-content">
-          <span class="btn-label">${escapeHtml(cfg.label)}</span>
-          <span class="btn-sub">${escapeHtml(t(cfg.subKey))}</span>
-        </span>
-      </button>`;
-  }).join("");
-
-  const hasLinks = linkBtns.length > 0;
-
-  document.getElementById("mainCard").innerHTML = `
-    ${hasLinks ? `
-      <div class="card">
-        <h2>
-          <span class="icon">⚡</span> ${t('getFreeScript')}
-        </h2>
-        <p class="card-desc">${t('chooseLink')}</p>
-        ${linkBtns}
-        <p class="links-footnote">${t('footnote')}</p>
-      </div>
-    ` : ""}
-
-    <div class="card">
-      <h2>
-        <span class="icon">🔑</span> ${t('enterPassword')}
-      </h2>
-      <p class="card-desc">${t('pwDesc')}</p>
-      <div class="pw-input-wrap">
-        <input type="password" id="pw" placeholder="${escapeHtml(t('pwPlaceholder'))}" autocomplete="off">
-        <button class="pw-toggle" type="button" onclick="togglePw()" id="pwToggle">👁</button>
-      </div>
-      <button class="btn-primary" id="verifyBtn" onclick="doVerify()">
-        ${t('verify')}
-      </button>
-      <div class="msg-err" id="pwMsg"></div>
-
-      <div class="contact-box">
-        ${t('contactPrefix')}
-        <a href="https://www.tiktok.com/@zankyo2114" target="_blank" rel="noopener">@zankyo2114</a>
-        ${t('or')}
-        <a href="https://www.tiktok.com/@kenjobraly" target="_blank" rel="noopener">@kenjobraly</a>
-        ${t('toBuy')}
-      </div>
-    </div>
-  `;
+  const config={link4m:{label:'Link4M',sub:'link4mSub',cls:'primary'},linkforearn:{label:'LinkForEarn',sub:'linkforearnSub',cls:'secondary'},bbmkts:{label:'Bbmkts',sub:'bbmktsSub',cls:'normal'},bumx:{label:'Bumx',sub:'bumxSub',cls:'normal large'}};
+  const keys=isForeign?['link4m','linkforearn','bumx']:Object.keys(config);
+  const buttons=keys.map(key=>{
+    const cfg=config[key],url=links[key]; if (!url) return '';
+    let safeUrl; try { const parsed=new URL(url,location.href); if (!['http:','https:'].includes(parsed.protocol)) return ''; safeUrl=parsed.href; } catch (_) { return ''; }
+    return `<button class="link-btn ${cfg.cls}" type="button" data-url="${escapeHtml(safeUrl)}"><span class="btn-content"><span class="btn-label">${escapeHtml(cfg.label)}</span><span class="btn-sub">${t(cfg.sub)}</span></span></button>`;
+  }).join('');
+  document.getElementById('mainCard').innerHTML=`${buttons?`<div class="card"><h2><span class="icon">⚡</span> ${t('getFreeScript')}</h2><p class="card-desc">${t('chooseLink')}</p>${buttons}<p class="links-footnote">${t('footnote')}</p></div>`:''}<div class="card"><h2><span class="icon">🔑</span> ${t('enterPassword')}</h2><p class="card-desc">${t('pwDesc')}</p><div class="pw-input-wrap"><input type="password" id="pw" placeholder="${escapeHtml(t('pwPlaceholder'))}" autocomplete="off"><button class="pw-toggle" type="button" onclick="togglePw()" id="pwToggle" aria-label="Hiện hoặc ẩn mật khẩu">👁</button></div><button class="btn-primary" id="verifyBtn" onclick="doVerify()">${t('verify')}</button><div class="msg-err" id="pwMsg"></div><div class="contact-box">${t('contactPrefix')} <a href="https://www.tiktok.com/@zankyo2114" target="_blank" rel="noopener">@zankyo2114</a> ${t('or')} <a href="https://www.tiktok.com/@kenjobraly" target="_blank" rel="noopener">@kenjobraly</a> ${t('toBuy')}</div></div>`;
+  document.querySelectorAll('.link-btn[data-url]').forEach(button=>button.addEventListener('click',()=>window.open(button.dataset.url,'_blank','noopener')));
 }
-
-/* ============================================================
-   VERIFY + REVEAL + COPY
-   ============================================================ */
-function togglePw() {
-  const inp = document.getElementById("pw");
-  const btn = document.getElementById("pwToggle");
-  if (!inp) return;
-  if (inp.type === "password") {
-    inp.type = "text";
-    btn.textContent = "🙈";
-  } else {
-    inp.type = "password";
-    btn.textContent = "👁";
-  }
-}
-
+function togglePw() { const input=document.getElementById('pw'),button=document.getElementById('pwToggle'); if (!input) return; input.type=input.type==='password'?'text':'password'; button.textContent=input.type==='password'?'👁':'🙈'; }
 async function doVerify() {
-  const pw = document.getElementById("pw").value.trim();
-  const msg = document.getElementById("pwMsg");
-  const btn = document.getElementById("verifyBtn");
-
-  msg.textContent = "";
-  if (!pw) return;
-
-  btn.classList.add("loading");
-  btn.disabled = true;
-
+  const password=document.getElementById('pw').value.trim(),message=document.getElementById('pwMsg'),button=document.getElementById('verifyBtn');
+  message.textContent=''; if (!password) return; button.disabled=true;
   try {
-    const r = await fetch(WORKER + "/api/verify", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, password: pw })
-    });
-    const data = await r.json();
-
-    if (!r.ok) {
-      msg.textContent = data.error || t('wrongPassword');
-      btn.classList.remove("loading");
-      btn.disabled = false;
-      return;
-    }
-
+    const response=await fetch(WORKER+'/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,password})});
+    const data=await response.json(); if (!response.ok) { message.textContent=data.error||t('wrongPassword'); button.disabled=false; return; }
     reveal(data);
-  } catch (_) {
-    msg.textContent = t('connError');
-    btn.classList.remove("loading");
-    btn.disabled = false;
-  }
+  } catch (_) { message.textContent=t('connError'); button.disabled=false; }
 }
-
 function reveal(data) {
-  document.getElementById("mainCard").innerHTML = "";
-  const rc = document.getElementById("resultCard");
-  rc.classList.add("active");
-
-  if (data.type === "script") {
-    rc.innerHTML = `
-      <div class="card">
-        <div class="script-header">
-          <h2><span class="icon">📜</span> ${t('script')}</h2>
-          <button class="btn-copy" id="copyBtn" onclick="copyScript()">${t('copy')}</button>
-        </div>
-        <pre id="scriptBox">${escapeHtml(data.content)}</pre>
-      </div>
-    `;
-  } else {
-    rc.innerHTML = `
-      <div class="card">
-        <h2><span class="icon">🔗</span> ${t('originalLink')}</h2>
-        <p class="card-desc">${t('clickToOpen')}</p>
-        <a class="open-link" href="${escapeHtml(data.content)}" target="_blank" rel="noopener">
-          ${t('openOriginal')}
-        </a>
-      </div>
-    `;
-  }
-
-  setTimeout(() => {
-    rc.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 100);
+  document.getElementById('mainCard').innerHTML=''; const card=document.getElementById('resultCard'); card.classList.add('active');
+  if (data.type==='script') card.innerHTML=`<div class="card"><div class="script-header"><h2><span class="icon">📜</span> ${t('script')}</h2><button class="btn-copy" id="copyBtn" onclick="copyScript()">${t('copy')}</button></div><pre id="scriptBox">${escapeHtml(data.content)}</pre></div>`;
+  else { let href=''; try { const u=new URL(data.content,location.href); if (['http:','https:'].includes(u.protocol)) href=u.href; } catch (_) {} card.innerHTML=`<div class="card"><h2><span class="icon">🔗</span> ${t('originalLink')}</h2><p class="card-desc">${t('clickToOpen')}</p>${href?`<a class="open-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${t('openOriginal')}</a>`:''}</div>`; }
+  setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'start'}),100);
 }
-
-function copyScript() {
-  const el = document.getElementById("scriptBox");
-  if (!el) return;
-  const text = el.textContent;
-  const btn = document.getElementById("copyBtn");
-
-  const done = () => {
-    btn.textContent = t('copied');
-    btn.classList.add("copied");
-    setTimeout(() => {
-      btn.textContent = t('copy');
-      btn.classList.remove("copied");
-    }, 2000);
-  };
-
-  navigator.clipboard.writeText(text).then(done).catch(() => {
-    const range = document.createRange();
-    range.selectNode(el);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    document.execCommand("copy");
-    done();
-  });
+async function copyScript() {
+  const element=document.getElementById('scriptBox'),button=document.getElementById('copyBtn'); if (!element) return;
+  try { await navigator.clipboard.writeText(element.textContent); }
+  catch (_) { const range=document.createRange(); range.selectNode(element); const selection=window.getSelection(); selection.removeAllRanges(); selection.addRange(range); document.execCommand('copy'); selection.removeAllRanges(); }
+  button.textContent=t('copied'); button.classList.add('copied'); setTimeout(()=>{button.textContent=t('copy');button.classList.remove('copied');},2000);
 }
-
 main();
 </script>
 </body>
