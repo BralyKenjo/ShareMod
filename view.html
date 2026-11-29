@@ -154,7 +154,7 @@ async function main() {
   } catch (_) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('connError')}</p>`; }
 }
 function showMain(links) {
-  const config={link4m:{label:'Link4M',sub:'link4mSub',cls:'primary'},linkforearn:{label:'LinkForEarn',sub:'linkforearnSub',cls:'secondary'},bbmkts:{label:'Bbmkts',sub:'bbmktsSub',cls:'normal'},bumx:{label:'SiteTop',sub:'bumxSub',cls:'normal large'}};
+  const config={link4m:{label:'Link4M',sub:'link4mSub',cls:'primary'},linkforearn:{label:'ShrinkMe',sub:'linkforearnSub',cls:'secondary'},bbmkts:{label:'Bbmkts',sub:'bbmktsSub',cls:'normal'},bumx:{label:'SiteTop',sub:'bumxSub',cls:'normal large'}};
   const keys=isForeign?['link4m','linkforearn','bumx']:Object.keys(config);
   const buttons=keys.map(key=>{
     const cfg=config[key],url=links[key]; if (!url) return '';
