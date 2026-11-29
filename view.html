@@ -115,7 +115,7 @@ const TEXTS = {
   home:{vi:'Trang chủ',en:'Home'}, loading:{vi:'Đang tải...',en:'Loading...'}, subtitle:{vi:'Chọn link bên dưới hoặc dùng mật khẩu để lấy script',en:'Choose a link below or use a password to get the script'},
   idNotFound:{vi:'ID không tồn tại hoặc đã bị xoá.',en:'ID does not exist or has been deleted.'}, connError:{vi:'Lỗi kết nối. Vui lòng thử lại.',en:'Connection error. Please try again.'}, missingId:{vi:'Thiếu ID trên URL.',en:'Missing ID in URL.'},
   getFreeScript:{vi:'Lấy script miễn phí',en:'Get free script'}, chooseLink:{vi:'Chọn 1 trong các link dưới để lấy script:',en:'Choose one of the links below to get the script:'},
-  footnote:{vi:'Sau khi vượt link, bạn sẽ được chuyển tới script.<br>Link <strong>Link4M</strong> được khuyên dùng — nếu link không hoạt động, thử <strong>Bumx</strong>.',en:'After bypassing the shortlink, you will be redirected to the script.<br><strong>Link4M</strong> is recommended — if it does not work, try <strong>Bumx</strong>.'},
+  footnote:{vi:'Sau khi vượt link, bạn sẽ được chuyển tới script.<br>Link <strong>Link4M</strong> được khuyên dùng — nếu link không hoạt động, thử <strong>SiteTop</strong>.',en:'After bypassing the shortlink, you will be redirected to the script.<br><strong>Link4M</strong> is recommended — if it does not work, try <strong>SiteTop</strong>.'},
   enterPassword:{vi:'Nhập mật khẩu',en:'Enter password'}, pwDesc:{vi:'Nhập mật khẩu để lấy script, không cần vượt link',en:'Enter a password to get the script — no shortlink bypass needed'}, pwPlaceholder:{vi:'Nhập mật khẩu để lấy ngay',en:'Enter password to get it now'}, verify:{vi:'Xác minh',en:'Verify'}, contactPrefix:{vi:'Nếu chưa có mật khẩu hãy liên hệ',en:'If you do not have a password, contact'}, or:{vi:'hoặc',en:'or'}, toBuy:{vi:'để mua',en:'to buy'},
   copy:{vi:'Sao chép',en:'Copy'}, copied:{vi:'Đã sao chép ✓',en:'Copied ✓'}, originalLink:{vi:'Link gốc',en:'Original link'}, clickToOpen:{vi:'Bấm vào nút để mở tab:',en:'Click the button to open in a new tab:'}, openOriginal:{vi:'Mở link gốc',en:'Open original link'}, wrongPassword:{vi:'Sai mật khẩu',en:'Wrong password'}, script:{vi:'Script',en:'Script'},
   link4mSub:{vi:'Khuyên dùng · Nhanh & ổn định',en:'Recommended · Fast & stable'}, bumxSub:{vi:'Nhanh nhất',en:'Fastest'}, bbmktsSub:{vi:'Dự phòng khi link chính hết',en:'Backup when main links run out'}, linkforearnSub:{vi:'Phù hợp với mọi người dùng trên thế giới',en:'Suitable for all users worldwide'}
@@ -154,7 +154,7 @@ async function main() {
   } catch (_) { document.getElementById('loadingState').innerHTML=`<p style="color:#fca5a5">${t('connError')}</p>`; }
 }
 function showMain(links) {
-  const config={link4m:{label:'Link4M',sub:'link4mSub',cls:'primary'},linkforearn:{label:'LinkForEarn',sub:'linkforearnSub',cls:'secondary'},bbmkts:{label:'Bbmkts',sub:'bbmktsSub',cls:'normal'},bumx:{label:'Bumx',sub:'bumxSub',cls:'normal large'}};
+  const config={link4m:{label:'Link4M',sub:'link4mSub',cls:'primary'},linkforearn:{label:'LinkForEarn',sub:'linkforearnSub',cls:'secondary'},bbmkts:{label:'Bbmkts',sub:'bbmktsSub',cls:'normal'},bumx:{label:'SiteTop',sub:'bumxSub',cls:'normal large'}};
   const keys=isForeign?['link4m','linkforearn','bumx']:Object.keys(config);
   const buttons=keys.map(key=>{
     const cfg=config[key],url=links[key]; if (!url) return '';
